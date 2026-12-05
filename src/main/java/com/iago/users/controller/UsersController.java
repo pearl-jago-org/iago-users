@@ -2,6 +2,7 @@ package com.iago.users.controller;
 
 import com.iago.users.model.User;
 import com.iago.users.repository.UserRepository;
+import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,7 +25,7 @@ public class UsersController {
 
     // POST /users → crea un usuario en la BD
     @PostMapping
-    public User createUser(@RequestBody User user) {
+    public User createUser(@RequestBody @NonNull User user) {
         return userRepository.save(user);
     }
 }
